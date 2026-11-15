@@ -44,7 +44,7 @@ npm run build
 | --- | --- | --- |
 | ShopZone | [GitHub](https://github.com/sardarMrashed/shopzone-ecommerce) | [Live demo](https://shopzone-ecommerce-fawn.vercel.app) |
 | Resume Analyzer | [GitHub](https://github.com/sardarMrashed/resume-analyzer) | [Live demo](https://resume-analyzer-flax-one.vercel.app) |
-| Full-Stack Blog | [GitHub](https://github.com/sardarMrashed/fullstack-blog) | [Live demo](https://fullstack-blog-iota-black.vercel.app/) |
+| Full-Stack Blog | [GitHub](https://github.com/sardarMrashed/fullstack-blog) | [Live demo](https://sardarmrashed.github.io/fullstack-blog/) |
 | Mobile Shop | [GitHub](https://github.com/sardarMrashed/mobile-shop) | In development |
 
 ## Contact
