@@ -28,8 +28,8 @@ const projects = [
     number: '03',
     type: 'Full-stack CRUD application',
     name: 'Full-Stack Blog',
-    subtitle: 'Content management, end to end.',
-    description: 'A blog application bringing together a React interface, REST endpoints built with Express, and MongoDB Atlas to manage content.',
+    subtitle: 'Create, edit, and publish posts.',
+    description: 'The React editor sends each change to an Express API. MongoDB Atlas stores the posts so readers can return to them after a refresh.',
     stack: ['React', 'Express', 'REST API', 'MongoDB'],
     demo: 'https://sardarmrashed.github.io/fullstack-blog/',
     source: 'https://github.com/sardarMrashed/fullstack-blog',
@@ -135,8 +135,8 @@ function Hero() {
         <div className="hero-copy">
           <div className="availability"><span className="pulse-dot"/> OPEN TO NEW OPPORTUNITIES</div>
           <p className="eyebrow">HELLO, I&apos;M SARDAR MOHAMMED RASHID</p>
-          <h1 id="hero-heading">Building <span>thoughtful digital products</span> from front to back.</h1>
-          <p className="hero-description">Full-Stack JavaScript Developer based in the Kurdistan Region, Iraq. I build responsive React experiences and the Node.js APIs that power them.</p>
+          <h1 id="hero-heading"><span>Full-stack developer</span> in Sulaymaniyah, Iraq.</h1>
+          <p className="hero-description">I build React interfaces and Node.js APIs for projects like ShopZone, where shoppers can browse products and manage a cart. I’m open to remote developer roles.</p>
           <div className="hero-actions">
             <a href="#work" className="btn btn-primary">Explore my work <ArrowIcon/></a>
             <a href="mailto:sardarmohamad96@gmail.com" className="btn btn-secondary">Get in touch <UpRightIcon/></a>
