@@ -13,7 +13,7 @@ A responsive portfolio website for **Sardar Mohammed Rashid**, a JavaScript full
 - Keyboard focus states, skip link and reduced-motion support
 - Search engine and social preview metadata
 
-The portfolio's project illustrations are **concept illustrations**, not screenshots of the actual applications. Project names, code and demos are linked to their respective repositories.
+The ShopZone case study includes an interactive sample cart and a direct link to the application’s cart implementation.
 
 ## Tech stack
 
