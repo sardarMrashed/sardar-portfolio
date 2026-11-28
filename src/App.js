@@ -1,269 +1,83 @@
 import React, { useState } from 'react';
 import './App.css';
 
-const projects = [
-  {
-    number: '01',
-    type: 'Full-stack web application',
-    name: 'ShopZone',
-    subtitle: 'E-commerce, from storefront to API.',
-    description: 'A responsive shopping experience with JWT sign-in, product discovery, cart functionality, order flows and user profiles, connected to an Express API and MongoDB Atlas.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
-    demo: 'https://shopzone-ecommerce-fawn.vercel.app',
-    source: 'https://github.com/sardarMrashed/shopzone-ecommerce',
-    visual: 'shop'
-  },
-  {
-    number: '02',
-    type: 'AI-powered web tool',
-    name: 'Resume Analyzer',
-    subtitle: 'Thoughtful feedback, powered by AI.',
-    description: 'A web tool for uploading PDF resumes, extracting their content and requesting structured feedback through the Groq AI API.',
-    stack: ['React', 'PDF.js', 'Groq API', 'JavaScript'],
-    demo: 'https://resume-analyzer-flax-one.vercel.app',
-    source: 'https://github.com/sardarMrashed/resume-analyzer',
-    visual: 'resume'
-  },
-  {
-    number: '03',
-    type: 'Full-stack CRUD application',
-    name: 'Full-Stack Blog',
-    subtitle: 'Create, edit, and publish posts.',
-    description: 'The React editor sends each change to an Express API. MongoDB Atlas stores the posts so readers can return to them after a refresh.',
-    stack: ['React', 'Express', 'REST API', 'MongoDB'],
-    demo: 'https://sardarmrashed.github.io/fullstack-blog/',
-    source: 'https://github.com/sardarMrashed/fullstack-blog',
-    visual: 'blog'
-  },
-  {
-    number: '04',
-    type: 'Mobile project · In development',
-    name: 'Mobile Shop',
-    subtitle: 'A native shopping experience with Expo.',
-    description: 'A hands-on React Native project featuring product search, detail screens and cart logic, with product data fetched from a local Node.js / Express backend. Not a published store app.',
-    stack: ['React Native', 'Expo', 'Node.js', 'REST API'],
-    source: 'https://github.com/sardarMrashed/mobile-shop',
-    visual: 'mobile'
-  }
+const github = 'https://github.com/sardarMrashed';
+const email = 'sardarmohamad96@gmail.com';
+const work = [
+  { name: 'Full-Stack Blog', type: 'Publishing', description: 'Write a post in React, save it through an Express API, and read it again after a refresh. MongoDB Atlas keeps the published content.', stack: 'React · Express · MongoDB', repo: 'fullstack-blog', demo: 'https://sardarmrashed.github.io/fullstack-blog/' },
+  { name: 'Resume Analyzer', type: 'Document tools', description: 'Upload a PDF résumé to extract its text with PDF.js and request structured feedback through the Groq API.', stack: 'React · PDF.js · Groq API', repo: 'resume-analyzer', demo: 'https://resume-analyzer-flax-one.vercel.app' },
+  { name: 'Mobile Shop', type: 'Mobile · In development', description: 'Browse products, open a detail screen, and manage a cart in an Expo app connected to a local Express API.', stack: 'React Native · Expo · Express', repo: 'mobile-shop' }
+];
+const jobs = [
+  ['Jan 2023 – present', 'Freelance', 'Web developer', 'Translate Figma designs into responsive React pages. Expanded into backend development with Node.js, Express, and MongoDB in October 2026.'],
+  ['Jul – Oct 2026', 'OnWay', 'Frontend development placement', 'Debugged React interfaces, improved mobile layouts, and worked with the team on reusable components.'],
+  ['Feb 2024 – Oct 2026', 'Diamond Zone Company', 'Full-stack development placement', 'Connected React interfaces to APIs, tested features, and helped troubleshoot problems across the application.']
 ];
 
-const capabilities = [
-  {
-    id: '01',
-    title: 'Frontend engineering',
-    description: 'Responsive, accessible interfaces built with React, JavaScript and modern CSS. I turn ideas and designs into usable screens.',
-    tags: 'React · JavaScript · Tailwind CSS'
-  },
-  {
-    id: '02',
-    title: 'APIs & backend',
-    description: 'REST API development, server-side logic, authentication flows, database integration and connecting the pieces together.',
-    tags: 'Node.js · Express · MongoDB'
-  },
-  {
-    id: '03',
-    title: 'From build to launch',
-    description: 'Version control, working with external APIs, troubleshooting across the stack and deploying projects so people can try them.',
-    tags: 'Git · GitHub · Figma · Vercel · Render'
-  }
-];
-
-function ArrowIcon({ size = 18 }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>;
-}
-function UpRightIcon({ size = 17 }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>;
-}
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
-  return (
-    <header className="site-header">
-      <div className="nav-shell">
-        <a className="logo" href="#home" onClick={closeMenu} aria-label="Sardar Rashid, back to top">
-          <span className="logo-mark">S<span>.</span></span>
-          <span className="logo-label">SARDAR <b>RASHID</b></span>
-        </a>
-        <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="primary-nav" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>
-          <span/><span/><span/>
-        </button>
-        <nav id="primary-nav" className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>Work</a>
-          <a href="#expertise" onClick={closeMenu}>Expertise</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
-          <a className="nav-cta" href="mailto:sardarmohamad96@gmail.com" onClick={closeMenu}>Let's talk <UpRightIcon size={15}/></a>
-        </nav>
-      </div>
-    </header>
-  );
+function Navigation() {
+  const [open, setOpen] = useState(false);
+  return <header><div className="shell top">
+    <a className="brand" href="#home" onClick={() => setOpen(false)}>Sardar Rashid<span>.</span></a>
+    <button className="menu" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="links" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
+    <nav id="links" className={open ? 'expanded' : ''} aria-label="Primary">
+      {['Work', 'Experience', 'About', 'Contact'].map(label => <a key={label} href={'#' + label.toLowerCase()} onClick={() => setOpen(false)}>{label}</a>)}
+    </nav>
+  </div></header>;
 }
 
-function HeroVisual() {
-  return (
-    <div className="hero-visual" aria-label="Illustrative code and application design">
-      <div className="hero-orbit orbit-one" aria-hidden="true"/>
-      <div className="hero-orbit orbit-two" aria-hidden="true"/>
-      <div className="editor-window">
-        <div className="editor-bar"><span className="window-dots"><i/><i/><i/></span><span>developer.js</span><span className="editor-symbol">⌘</span></div>
-        <div className="editor-content">
-          <div><span className="line-num">01</span><span className="code-purple">const</span> developer <span className="code-pale">=</span> {'{'}</div>
-          <div><span className="line-num">02</span>  name: <span className="code-green">'Sardar Rashid'</span>,</div>
-          <div><span className="line-num">03</span>  role: <span className="code-green">'Full-Stack Developer'</span>,</div>
-          <div><span className="line-num">04</span>  frontend: [<span className="code-green">'React'</span>, <span className="code-green">'JS'</span>],</div>
-          <div><span className="line-num">05</span>  backend: [<span className="code-green">'Node'</span>, <span className="code-green">'Express'</span>],</div>
-          <div><span className="line-num">06</span>  database: <span className="code-green">'MongoDB'</span>,</div>
-          <div><span className="line-num">07</span>  basedIn: <span className="code-green">'Kurdistan, Iraq'</span>,</div>
-          <div><span className="line-num">08</span>  available: <span className="code-yellow">true</span></div>
-          <div><span className="line-num">09</span>{'};'}</div>
-        </div>
-        <div className="editor-footer"><span className="status-led"/> READY TO BUILD <span>JavaScript</span></div>
-      </div>
-      <div className="hero-floating">
-        <span className="floating-icon">✳</span>
-        <div><strong>End-to-end</strong><span>UI → API → Database</span></div>
-      </div>
+function CartExample() {
+  const [units, setUnits] = useState(1);
+  const unitPrice = 24;
+  return <aside className="example" aria-label="Interactive ShopZone cart example">
+    <div className="example-head"><span>SHOPZONE</span><span>Cart example</span></div>
+    <div className="cart-body">
+      <p className="label">Sample order</p>
+      <h3>Canvas tote</h3>
+      <p className="price">$24.00 each</p>
+      <div className="cart-row"><span>Quantity</span><div className="stepper">
+        <button aria-label="Decrease quantity" disabled={units === 1} onClick={() => setUnits(value => Math.max(1, value - 1))}>−</button>
+        <span>{units}</span>
+        <button aria-label="Increase quantity" onClick={() => setUnits(value => value + 1)}>+</button>
+      </div></div>
+      <div className="total"><span>Subtotal</span><output aria-live="polite" aria-label="Subtotal">${(units * unitPrice).toFixed(2)}</output></div>
     </div>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="hero" id="home" aria-labelledby="hero-heading">
-      <div className="hero-glow" aria-hidden="true"/>
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <div className="availability"><span className="pulse-dot"/> OPEN TO NEW OPPORTUNITIES</div>
-          <p className="eyebrow">HELLO, I&apos;M SARDAR MOHAMMED RASHID</p>
-          <h1 id="hero-heading"><span>Full-stack developer</span> in Sulaymaniyah, Iraq.</h1>
-          <p className="hero-description">I build React interfaces and Node.js APIs for projects like ShopZone, where shoppers can browse products and manage a cart. I’m open to remote developer roles.</p>
-          <div className="hero-actions">
-            <a href="#work" className="btn btn-primary">Explore my work <ArrowIcon/></a>
-            <a href="mailto:sardarmohamad96@gmail.com" className="btn btn-secondary">Get in touch <UpRightIcon/></a>
-          </div>
-          <div className="hero-note"><span className="note-line"/><span>React <b>•</b> Node.js <b>•</b> Express <b>•</b> MongoDB</span></div>
-        </div>
-        <HeroVisual/>
-      </div>
-      <div className="hero-bottom"><div className="container hero-bottom-inner"><span>SCROLL TO EXPLORE</span><span>SELECTED WORK <span aria-hidden="true">↓</span></span></div></div>
-    </section>
-  );
-}
-
-function ProjectVisual({ kind }) {
-  return (
-    <div className={'project-visual visual-' + kind} aria-hidden="true">
-      {kind === 'shop' && <div className="mock-shop">
-        <div className="mock-shop-top"><span>SHOPZONE<span className="mock-star">✳</span></span><span>SHOP &nbsp; COLLECTIONS &nbsp; <span>◯</span></span></div>
-        <div className="mock-shop-content"><div><span className="mock-overline">THE NEW COLLECTION</span><strong>Style starts here<span>.</span></strong><small>Discover the collection</small></div><div className="mock-product"><div className="mock-product-inner">SZ</div></div></div>
-        <div className="mock-shop-bottom"><span>CURATED ESSENTIALS</span><span>01 — 04</span></div>
-      </div>}
-      {kind === 'resume' && <div className="mock-resume">
-        <div className="mock-app-head"><span className="mock-dotmark">✦</span> resume<span>wise</span><span className="mock-app-menu">● ● ●</span></div>
-        <div className="mock-resume-box"><div className="mock-resume-icon">↥</div><strong>Your next opportunity starts here.</strong><small>Upload your resume for AI-powered feedback</small><div className="mock-upload">Drop your PDF resume here</div></div>
-        <div className="mock-resume-score"><span>AI ANALYSIS</span><div className="mock-score-lines"><i/><i/><i/></div><b>✓</b></div>
-      </div>}
-      {kind === 'blog' && <div className="mock-blog">
-        <div className="mock-blog-bar"><strong>the journal<span>.</span></strong><span>Stories &nbsp; Discover &nbsp; About</span></div>
-        <div className="mock-blog-banner"><span>FEATURED STORY / 01</span><strong>Ideas worth sharing.</strong><div className="mock-blog-button">Read the story <span>↗</span></div></div>
-        <div className="mock-blog-feed"><span/><span/><span/></div>
-      </div>}
-      {kind === 'mobile' && <div className="mock-phone">
-        <div className="phone-device"><span className="phone-notch"/><div className="phone-title">Discover<span>✳</span></div><div className="phone-search">⌕ &nbsp; Search products...</div><div className="phone-banner">CURATED FOR YOU <b>New arrivals</b><small>Explore now ↗</small></div><div className="phone-products"><span/><span/></div><div className="phone-tabs">⌂ &nbsp;&nbsp; ◇ &nbsp;&nbsp; ♡ &nbsp;&nbsp; ☻</div></div>
-        <div className="phone-spark">REACT NATIVE <span>↗</span></div>
-      </div>}
-      <span className="visual-disclaimer">Concept illustration</span>
-    </div>
-  );
-}
-
-function ProjectCard({ project }) {
-  return (
-    <article className="project-card">
-      <ProjectVisual kind={project.visual}/>
-      <div className="project-details">
-        <div className="project-meta"><span>{project.number} / {project.type}</span><span className="project-meta-rule"/></div>
-        <h3>{project.name}</h3>
-        <p className="project-subtitle">{project.subtitle}</p>
-        <p className="project-description">{project.description}</p>
-        <div className="project-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-        <div className="project-actions">
-          {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + project.name + ' demo'}>Live demo <UpRightIcon size={16}/></a>}
-          <a href={project.source} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + project.name + ' source code'}>Source code <UpRightIcon size={16}/></a>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function Work() {
-  return (
-    <section id="work" className="section section-work" aria-labelledby="work-heading">
-      <div className="container">
-        <div className="section-intro"><div><p className="section-kicker"><span>01</span> / SELECTED WORK</p><h2 id="work-heading">Projects with <em>purpose.</em></h2></div><p>From user-facing experiences to the server and data behind them—here is a selection of what I&apos;ve built and what I'm learning.</p></div>
-        <div className="project-grid">{projects.map(project => <ProjectCard project={project} key={project.number}/>)}</div>
-        <div className="more-work"><span>Curious about the rest?</span><a href="https://github.com/sardarMrashed?tab=repositories" target="_blank" rel="noopener noreferrer">Browse my GitHub repositories <UpRightIcon size={17}/></a></div>
-      </div>
-    </section>
-  );
-}
-
-function Expertise() {
-  return (
-    <section id="expertise" className="section section-expertise" aria-labelledby="expertise-heading">
-      <div className="container">
-        <div className="section-intro"><div><p className="section-kicker"><span>02</span> / WHAT I DO</p><h2 id="expertise-heading">The full stack.<br/><em>One connected experience.</em></h2></div><p>I focus on connecting polished interfaces with dependable application logic—not just making screens look good.</p></div>
-        <div className="capability-grid">
-          {capabilities.map(cap => <article className="capability" key={cap.id}><span className="cap-number">{cap.id} / 03</span><span className="cap-symbol" aria-hidden="true">{cap.id === '01' ? '⌘' : cap.id === '02' ? '{ }' : '↗'}</span><h3>{cap.title}</h3><p>{cap.description}</p><span className="cap-tags">{cap.tags}</span></article>)}
-        </div>
-        <div className="stack-line"><span>MY TOOLKIT</span><div>React <i/> JavaScript <i/> Node.js <i/> Express <i/> MongoDB <i/> React Native <i/> Git</div></div>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" className="section section-about" aria-labelledby="about-heading">
-      <div className="container about-grid">
-        <div className="about-copy"><p className="section-kicker"><span>03</span> / ABOUT & EXPERIENCE</p><h2 id="about-heading">Curious by nature.<br/><em>Driven by building.</em></h2><p>I’m a JavaScript developer who enjoys understanding how things work, from the first interaction in the browser to the data moving through an API.</p><p>My work includes freelance web development and independent full-stack projects. I keep improving through hands-on building, debugging and learning new tools.</p><a className="about-link" href="mailto:sardarmohamad96@gmail.com?subject=Full-Stack%20Developer%20Opportunity">Let's connect <ArrowIcon size={18}/></a></div>
-        <div className="about-panel">
-          <div className="about-panel-head"><span>EXPERIENCE & LEARNING</span><span className="plus-mark">✳</span></div>
-          <div className="timeline"><div className="timeline-item"><span className="timeline-dot"/><div className="timeline-title"><h3>Freelance Web Developer</h3><span>1+ years</span></div><p>Responsive websites, interface development and API integrations for freelance work.</p></div><div className="timeline-item"><span className="timeline-dot"/><div className="timeline-title"><h3>Independent full-stack projects</h3><span>Ongoing</span></div><p>Building, shipping and refining React, Express and MongoDB applications and learning React Native.</p></div><div className="timeline-item"><span className="timeline-dot"/><div className="timeline-title"><h3>Computer Science & Networking Diploma</h3><span>Education</span></div><p>United Skills Institute · five-year diploma program.</p></div></div>
-          <div className="about-location"><span className="location-pin">◎</span><span>Based in Kurdistan Region, Iraq<br/><small>Open to opportunities locally and remotely</small></span></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="section section-contact" aria-labelledby="contact-heading">
-      <div className="container">
-        <div className="contact-panel">
-          <div className="contact-topline"><p className="section-kicker"><span>04</span> / LET'S CONNECT</p><div className="contact-available"><span className="pulse-dot"/> AVAILABLE FOR OPPORTUNITIES</div></div>
-          <h2 id="contact-heading">Have a project or a<br/><em>developer role</em> in mind?</h2>
-          <p>I’m interested in junior full-stack opportunities, collaborative teams and useful products. If my work looks like a fit, I’d love to hear from you.</p>
-          <a className="contact-email" href="mailto:sardarmohamad96@gmail.com?subject=Full-Stack%20Developer%20Opportunity">sardarmohamad96@gmail.com <UpRightIcon size={26}/></a>
-          <div className="contact-bottom"><span>KURDISTAN REGION, IRAQ · REMOTE-FRIENDLY</span><div><a href="https://github.com/sardarMrashed" target="_blank" rel="noopener noreferrer">GitHub <UpRightIcon size={14}/></a><a href="https://www.linkedin.com/in/sardar-mohammed-rashid/" target="_blank" rel="noopener noreferrer">LinkedIn <UpRightIcon size={14}/></a></div></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return <footer className="footer"><div className="container footer-inner"><a href="#home" className="footer-wordmark" aria-label="Back to top">S<span>.</span></a><span>© {new Date().getFullYear()} Sardar Mohammed Rashid. Built with React.</span><a href="#home">Back to top ↑</a></div></footer>;
+    <a className="example-foot" href={github + '/shopzone-ecommerce/blob/main/frontend/src/context/CartContext.jsx'}>Read the cart implementation ↗</a>
+  </aside>;
 }
 
 export default function App() {
-  return (
-    <>
-      <a href="#main" className="skip-link">Skip to content</a>
-      <Header/>
-      <main id="main"><Hero/><Work/><Expertise/><About/><Contact/></main>
-      <Footer/>
-    </>
-  );
+  return <>
+    <a href="#main" className="skip">Skip to content</a><Navigation/>
+    <main id="main" className="shell">
+      <section id="home" className="hero">
+        <div><p className="label accent">Full-stack developer</p>
+          <h1>Sardar Mohammed <em>Rashid.</em></h1>
+          <p className="intro">I build web applications in Sulaymaniyah, Iraq, from the first screen in React to the API that saves your work.</p>
+          <div className="actions"><a className="primary" href="#work">Explore my work ↓</a><a href={'mailto:' + email}>Get in touch ↗</a></div>
+        </div>
+        <div className="hero-note"><span className="status"/>Open to remote roles</div>
+      </section>
+      <section id="work" className="section">
+        <h2>Selected work</h2>
+        <article className="feature">
+          <div className="feature-copy"><p className="label accent">Featured project · E-commerce</p><h3>ShopZone</h3>
+            <p>A storefront where shoppers can search products, build a cart, and review their orders.</p>
+            <p>React Context keeps item quantities and the subtotal in sync. An Express API connects accounts and orders to MongoDB Atlas. Try changing the quantity in the sample cart.</p>
+            <p className="stack">React · Node.js · Express · MongoDB</p>
+            <div className="actions"><a className="primary" href="https://shopzone-ecommerce-fawn.vercel.app">Visit ShopZone ↗</a><a aria-label="Open ShopZone source code" href={github + '/shopzone-ecommerce'}>Source code ↗</a></div>
+          </div><CartExample/>
+        </article>
+        <div className="work-list">{work.map(p => <article className="work-row" key={p.repo}>
+          <div><p className="label">{p.type}</p><h3>{p.name}</h3></div>
+          <div><p>{p.description}</p><small>{p.stack}</small></div>
+          <div className="project-links">{p.demo && <a href={p.demo} aria-label={'Open ' + p.name + ' demo'}>Live demo ↗</a>}<a href={github + '/' + p.repo} aria-label={'Open ' + p.name + ' source code'}>Code ↗</a></div>
+        </article>)}</div>
+      </section>
+      <section id="experience" className="section split"><h2>Experience</h2><div>{jobs.map(([date, company, role, detail]) => <article className="job" key={company}><p className="label">{date}</p><h3>{company}</h3><strong>{role}</strong><p>{detail}</p></article>)}</div></section>
+      <section id="about" className="section split"><h2>About me</h2><div><p className="lead">One of my favorite projects started with a simple idea: could a child hold up three fingers and hear the number in Kurdish?</p><p>I built a Python prototype with MediaPipe that counts fingers and plays Kurdish audio for numbers one through ten. I’m also studying computer science and networking at United Skills Institute in Kalar.</p>
+      <div id="expertise"><h3>Tools I work with</h3><p>React and JavaScript for web interfaces, Node.js and Express for APIs, MongoDB for storage, and Expo for mobile projects.</p></div></div></section>
+      <section id="contact" className="section split"><h2>Get in touch</h2><div><p className="lead">Have a full-stack role or a project in mind?</p><p>I’m available for remote opportunities from the Kurdistan Region of Iraq.</p><div className="actions"><a className="primary" href={'mailto:' + email}>{email} ↗</a></div></div></section>
+    </main>
+    <footer className="shell"><span>© {new Date().getFullYear()} Sardar Mohammed Rashid</span><div><a href={github}>GitHub ↗</a><a href="https://www.linkedin.com/in/sardar-mohammed-rashid/">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div></footer>
+  </>;
 }
